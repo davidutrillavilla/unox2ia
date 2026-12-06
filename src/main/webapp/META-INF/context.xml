@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Context>
+
+	<JarScanner scanClassPath="false" />
+	<CookieProcessor sameSiteCookies="lax" /> <!-- Para cumplir con OWASP -->
+
+	<!--
+	PostgreSQL. Los datos de conexión no se guardan aquí (estándar 05 y 07):
+	el lanzador (run/unox2ia.java) los lee de las variables de entorno
+	UNOX2IA_DB_URL, UNOX2IA_DB_USER y UNOX2IA_DB_PASSWORD y Tomcat los sustituye abajo.
+	-->
+	<Resource name="jdbc/unox2iaDS" auth="Container" type="javax.sql.DataSource"
+	      maxTotal="20" maxIdle="5" maxWaitMillis="10000"
+	      username="${unox2ia.db.user}" password="${unox2ia.db.password}"
+	      driverClassName="org.postgresql.Driver"
+	      url="${unox2ia.db.url}"/>
+
+</Context>

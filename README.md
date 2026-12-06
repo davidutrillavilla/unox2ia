@@ -1,0 +1,39 @@
+# unox2ia · Quinielas
+
+Aplicación de apoyo a los pronósticos de la quiniela de fútbol. Recoge los datos de los partidos de una API de
+fútbol y usa la IA (Claude) para proponer 1X2 razonados, con sugerencias de dobles y triples.
+
+Hecha con **OpenXava 7.7.3**, **Java 17** y **PostgreSQL**, siguiendo el estándar común de aplicaciones de
+gestión web adaptado en [docs/adr/0001-adaptacion-del-estandar.md](docs/adr/0001-adaptacion-del-estandar.md).
+
+## Requisitos
+
+- JDK 17
+- Maven 3
+- PostgreSQL con una base de datos `unox2ia`
+- La librería `com.dutrilla:LibreriaGeneral:2.0` instalada en el repositorio Maven local
+  (`mvn install` en el proyecto `LibreriaGeneral`)
+
+## Configuración
+
+La conexión a la base de datos se lee de variables de entorno, nunca del código:
+
+| Variable | Por defecto |
+|---|---|
+| `UNOX2IA_DB_URL` | `jdbc:postgresql://localhost:5432/unox2ia` |
+| `UNOX2IA_DB_USER` | `postgres` |
+| `UNOX2IA_DB_PASSWORD` | Obligatoria |
+
+## Arrancar en local
+
+1. Compila: `mvn package`
+2. Define `UNOX2IA_DB_PASSWORD` y ejecuta la clase `com.dutrilla.unox2ia.run.unox2ia`
+   (desde el IDE: botón derecho › Run).
+3. Abre <http://localhost:8090/unox2ia> e inicia sesión con `admin` / `admin`.
+
+El puerto se cambia en `applicationPort` de `src/main/resources/xava.properties`.
+
+## Documentación
+
+- Decisiones de arquitectura: [docs/adr](docs/adr)
+- Convenciones para la IA: [CLAUDE.md](CLAUDE.md)

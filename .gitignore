@@ -1,0 +1,18 @@
+# Compilación de Maven
+target/
+
+# Ficheros temporales
+temp/
+data/
+
+# IDE
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+out/
+
+# Sistema operativo
+Thumbs.db
+desktop.ini
