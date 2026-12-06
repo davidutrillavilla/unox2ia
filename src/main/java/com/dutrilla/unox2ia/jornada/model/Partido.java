@@ -3,20 +3,11 @@ package com.dutrilla.unox2ia.jornada.model;
 import java.time.LocalDateTime;
 
 import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
-import javax.persistence.Table;
-import javax.persistence.UniqueConstraint;
+import javax.persistence.Embeddable;
 import javax.validation.constraints.Max;
 import javax.validation.constraints.Min;
 
 import org.openxava.annotations.Depends;
-import org.openxava.annotations.Hidden;
 import org.openxava.annotations.Required;
 
 import lombok.Getter;
@@ -24,22 +15,14 @@ import lombok.Setter;
 
 /**
  * Uno de los 15 partidos de una jornada. El que ocupa el orden 15 es el Pleno al 15.
+ *
+ * <p>Es una colección embebida de {@link Jornada} y no una entidad: así OpenXava puede mostrar los
+ * partidos en pantalla antes de grabar la jornada, y se graban junto con ella.
  */
-@Entity
-@Table(name = "partido", uniqueConstraints = @UniqueConstraint(
-		name = "uk_partido_jornada_orden", columnNames = { "jornada_id", "orden" }))
+@Embeddable
 @Getter
 @Setter
 public class Partido {
-
-	@Id
-	@Hidden
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long id;
-
-	@ManyToOne(fetch = FetchType.LAZY, optional = false)
-	@JoinColumn(name = "jornada_id", nullable = false)
-	private Jornada jornada;
 
 	/** Posición del partido en el boleto, de 1 a 15. */
 	@Required

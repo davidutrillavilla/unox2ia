@@ -17,13 +17,16 @@ gestión web adaptado en [docs/adr/0001-adaptacion-del-estandar.md](docs/adr/000
 
 ## Configuración
 
-La conexión a la base de datos se lee de variables de entorno, nunca del código:
+La conexión a la base de datos y la API key se leen de variables de entorno, nunca del código:
 
 | Variable | Por defecto |
 |---|---|
 | `UNOX2IA_DB_URL` | `jdbc:postgresql://localhost:5432/postgres` |
 | `UNOX2IA_DB_USER` | `postgres` |
 | `UNOX2IA_DB_PASSWORD` | Obligatoria |
+| `UNOX2IA_TUTIPLAY_API_KEY` | Obligatoria para cargar jornadas. Se crea gratis en Tutiplay (Mi cuenta › API Keys, nivel READ) |
+
+Los partidos de cada jornada se leen de la API de [Tutiplay](https://www.tutiplay.com/developers/referencia/quiniela).
 
 ## Arrancar en local
 

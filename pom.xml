@@ -16,11 +16,27 @@
 		<lombok.version>1.18.42</lombok.version>
 		<postgresql.version>42.7.7</postgresql.version>
 		<junit.version>5.11.4</junit.version>
+		<!-- Mockito 4: el 5 necesita un ByteBuddy más nuevo que el de Hibernate 5.6 -->
+		<mockito.version>4.11.0</mockito.version>
+		<slf4j.version>2.0.17</slf4j.version>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 		<!-- Estándar 04: Java LTS soportado por OpenXava, mínimo 17 -->
 		<maven.compiler.release>17</maven.compiler.release>
 	</properties>
+
+	<dependencyManagement>
+		<dependencies>
+			<!-- Alinea todas las piezas de JUnit 5 (Mockito 4 arrastra una API más antigua) -->
+			<dependency>
+				<groupId>org.junit</groupId>
+				<artifactId>junit-bom</artifactId>
+				<version>${junit.version}</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
 
 	<dependencies>
 		<dependency>
@@ -47,6 +63,32 @@
 			<groupId>org.postgresql</groupId>
 			<artifactId>postgresql</artifactId>
 			<version>${postgresql.version}</version>
+		</dependency>
+
+		<!-- Logs con @Slf4j de Lombok; se envían al java.util.logging que usa OpenXava -->
+		<dependency>
+			<groupId>org.slf4j</groupId>
+			<artifactId>slf4j-api</artifactId>
+			<version>${slf4j.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>org.slf4j</groupId>
+			<artifactId>slf4j-jdk14</artifactId>
+			<version>${slf4j.version}</version>
+		</dependency>
+
+		<dependency>
+			<groupId>org.mockito</groupId>
+			<artifactId>mockito-junit-jupiter</artifactId>
+			<version>${mockito.version}</version>
+			<scope>test</scope>
+		</dependency>
+		<!-- Mock maker inline: permite simular los DAO, que son enum -->
+		<dependency>
+			<groupId>org.mockito</groupId>
+			<artifactId>mockito-inline</artifactId>
+			<version>${mockito.version}</version>
+			<scope>test</scope>
 		</dependency>
 
 		<dependency>
