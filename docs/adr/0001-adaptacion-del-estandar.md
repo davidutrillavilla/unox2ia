@@ -24,7 +24,7 @@ administración pública.
 |---|---|
 | Arquitectura por módulos, flujo de una acción, DTO con `@SuperBuilder`, DAO y util como `enum` con `INSTANCE`, sin `@Formula`, Lombok, test por servicio, ArchUnit, Flyway, i18n, ADR, Conventional Commits | Se aplica tal cual |
 | Núcleo común `g400-core` | Se usa `com.dutrilla:LibreriaGeneral:2.0` (`OXServiceAction`, `UtilDao`, validadores). Lo que falte se añade en el paquete `shared` del proyecto |
-| Base de datos | PostgreSQL local (base de datos `unox2ia`). En local, el esquema lo genera OpenXava (`update`); Flyway se introduce con la primera migración |
+| Base de datos | PostgreSQL local: esquema `dutrilla_quin` en la base de datos `postgres`, junto a los de las otras aplicaciones. En local, las tablas las genera OpenXava (`update`) y el lanzador local crea el esquema si no existe (la actualización de OpenXava no crea esquemas); Flyway se introduce con la primera migración |
 | Keycloak, multi-entidad, ENS y RGPD, Cl@ve, Db2, integraciones con la AGE | Fuera de alcance |
 | Tema visual corporativo | Fuera de alcance: se usa el tema por defecto de OpenXava |
 | CI/CD, SonarQube, imagen Docker, Testcontainers | Se aplaza a una fase posterior (no hay Docker en el equipo de desarrollo) |

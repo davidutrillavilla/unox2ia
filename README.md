@@ -10,7 +10,8 @@ gestión web adaptado en [docs/adr/0001-adaptacion-del-estandar.md](docs/adr/000
 
 - JDK 17
 - Maven 3
-- PostgreSQL con una base de datos `unox2ia`
+- PostgreSQL con la base de datos `postgres`. Las tablas van al esquema `dutrilla_quin`, que el lanzador crea
+  al arrancar si no existe
 - La librería `com.dutrilla:LibreriaGeneral:2.0` instalada en el repositorio Maven local
   (`mvn install` en el proyecto `LibreriaGeneral`)
 
@@ -20,7 +21,7 @@ La conexión a la base de datos se lee de variables de entorno, nunca del códig
 
 | Variable | Por defecto |
 |---|---|
-| `UNOX2IA_DB_URL` | `jdbc:postgresql://localhost:5432/unox2ia` |
+| `UNOX2IA_DB_URL` | `jdbc:postgresql://localhost:5432/postgres` |
 | `UNOX2IA_DB_USER` | `postgres` |
 | `UNOX2IA_DB_PASSWORD` | Obligatoria |
 
