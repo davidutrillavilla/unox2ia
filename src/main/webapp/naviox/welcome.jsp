@@ -1,6 +1,6 @@
 <%Servlets.setCharacterEncoding(request, response);%>
 
-<%-- Página de bienvenida. Siéntete libre de modificarla a tu gusto --%>
+<%-- Portada de unox2ia. Los textos están en i18n/unox2ia-messages_es.properties (claves portada_*) --%>
 
 <%@include file="../xava/imports.jsp"%>
 
@@ -8,47 +8,64 @@
 <%@page import="org.openxava.application.meta.MetaApplications"%>
 <%@page import="org.openxava.application.meta.MetaApplication"%>
 <%@page import="org.openxava.util.Locales"%>
-<%@page import="org.openxava.web.style.XavaStyle"%>
-<%@page import="org.openxava.util.XavaPreferences"%>
-<%@page import="org.openxava.web.Browsers"%> 
-
-<%-- Para poner tu propio texto añade entradas a los archivos de mensajes i18n de tu proyecto 
-En unox2ia-labels_es.properties:
-unox2ia=Tu aplicación
-unox2ia[description]=Tu aplicación hace esto y lo otro
-
-En unox2ia-messages_en.properties:
-welcome_point1=Esto una línea de explicación adicional
---%>
 
 <%
-MetaApplication metaApplication = MetaApplications.getMainMetaApplication(); 
+MetaApplication metaApplication = MetaApplications.getMainMetaApplication();
 Locales.setCurrent(request);
 String oxVersion = org.openxava.controller.ModuleManager.getVersion();
 String title = (String) request.getAttribute("naviox.pageTitle");
 if (title == null) title = metaApplication.getLabel();
+String contexto = request.getContextPath();
 %>
 
 <!DOCTYPE html>
-
+<html lang="es">
 <head>
+	<meta charset="UTF-8">
 	<title><%=title%></title>
-	<meta name='viewport' content='width=device-width, initial-scale=1, maximum-scale=1'>
-	<link href="<%=request.getContextPath()%>/xava/style/<%=XavaPreferences.getInstance().getStyleCSS()%>?ox=<%=oxVersion%>" rel="stylesheet" type="text/css">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="icon" href="<%=contexto%>/xava/images/favicon.ico">
+	<link rel="stylesheet" href="<%=contexto%>/xava/style/materialdesignicons.css?ox=<%=oxVersion%>">
+	<link rel="stylesheet" href="<%=contexto%>/estilos/portada.css?v=<%=new java.io.File(application.getRealPath("/estilos/portada.css")).lastModified()%>">
 </head>
 
-<body id="welcome" <%=XavaStyle.getBodyClass(request)%>>
+<body class="portada">
 
-<h1><%=metaApplication.getLabel()%></h1>
-<p><%=metaApplication.getDescription()%></p>
-<p><xava:message key="welcome_point1"/></p> 
-<p id="signin_tip"><xava:message key="signin_tip"/></p> 
+<header class="portada-barra">
+	<span class="portada-marca"><i class="mdi mdi-soccer"></i> <%=metaApplication.getLabel()%></span>
+	<a class="portada-barra-entrar" href="<%=contexto%>/m/SignIn"><xava:label key="SignIn"/></a>
+</header>
 
-<div class="ox-bottom-buttons">
-	<input type="hidden">
-	<a href="m/SignIn">
-	<input type="button" tabindex="1" value="<xava:label key='SignIn'/>">
-	</a>
-</div>
+<main>
+	<section class="portada-hero">
+		<p class="portada-antetitulo"><xava:message key="portada_antetitulo"/></p>
+		<h1><xava:message key="portada_titulo"/></h1>
+		<p class="portada-subtitulo"><%=metaApplication.getDescription()%></p>
+		<a class="portada-boton" href="<%=contexto%>/m/SignIn">
+			<xava:message key="portada_entrar"/> <i class="mdi mdi-arrow-right"></i>
+		</a>
+	</section>
+
+	<section class="portada-tarjetas">
+		<article class="portada-tarjeta">
+			<i class="mdi mdi-calendar-month-outline"></i>
+			<h2><xava:message key="portada_jornadas_titulo"/></h2>
+			<p><xava:message key="portada_jornadas_texto"/></p>
+		</article>
+		<article class="portada-tarjeta">
+			<i class="mdi mdi-chart-box-outline"></i>
+			<h2><xava:message key="portada_datos_titulo"/></h2>
+			<p><xava:message key="portada_datos_texto"/></p>
+		</article>
+		<article class="portada-tarjeta">
+			<i class="mdi mdi-robot-outline"></i>
+			<h2><xava:message key="portada_ia_titulo"/></h2>
+			<p><xava:message key="portada_ia_texto"/></p>
+		</article>
+	</section>
+</main>
+
+<footer class="portada-pie"><xava:message key="portada_pie"/></footer>
 
 </body>
+</html>

@@ -49,7 +49,7 @@ import lombok.Setter;
 @Entity
 @Table(name = "jornada", uniqueConstraints = @UniqueConstraint(
 		name = "uk_jornada_temporada_numero", columnNames = { "temporada", "numero" }))
-@View(members = "temporada, numero, fechaCierre, estado; partidos")
+@View(members = "datosJornada [temporada, numero; fechaCierre, estado]; partidos")
 @Tab(properties = "temporada, numero, fechaCierre, estado", defaultOrder = "${temporada} desc, ${numero} desc")
 @Getter
 @Setter
@@ -90,7 +90,9 @@ public class Jornada {
 	@CollectionTable(name = "partido", joinColumns = @JoinColumn(name = "jornada_id"),
 			uniqueConstraints = @UniqueConstraint(name = "uk_partido_jornada_orden", columnNames = { "jornada_id", "orden" }))
 	@OrderBy("orden")
-	@ListProperties("orden, local, visitante, competicion, fechaHora, plenoAl15")
+	// Sin plenoAl15: en la fila vacía de alta la columna calculada llega como false, OpenXava la toma
+	// por un partido nuevo y al grabar exige orden, local y visitante. El pleno es siempre el orden 15.
+	@ListProperties("orden, local, visitante, competicion, fechaHora")
 	private List<Partido> partidos = new ArrayList<>();
 
 	@PrePersist

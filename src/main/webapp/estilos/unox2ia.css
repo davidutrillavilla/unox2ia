@@ -1,0 +1,174 @@
+/*
+ * Estilo propio de unox2ia. Lo carga naviox/indexExt.jsp al final de cada página, después del tema
+ * (light.css), así que aquí se sobrescriben sus variables y reglas.
+ *
+ * No se usa xava/style/custom.css porque OpenXava lo sirve con caché de 90 días y siempre con la misma
+ * URL: el navegador no vería los cambios. indexExt.jsp añade a la URL la fecha de este fichero.
+ */
+
+:root {
+	--ux-marino: #0f2a44;
+	--ux-marino-claro: #1c4268;
+	--ux-cesped: #1e8e4e;
+	--ux-cesped-oscuro: #167040;
+	--ux-fondo: #f3f5f8;
+	--ux-borde: #dde3ea;
+	--ux-texto: #1f2933;
+	--ux-texto-suave: #5b6b7b;
+
+	/* Menú lateral */
+	--modules-list-color: #c3d0dd;
+	--modules-list-background: var(--ux-marino);
+	--modules-list-selected-color: white;
+	--modules-list-selected-border-right: var(--ux-cesped);
+
+	/* Cabecera */
+	--module-header-color: white;
+	--module-header-background: var(--ux-marino);
+
+	/* Barra de botones */
+	--button-bar-background: white;
+	--button-bar-shadow: var(--ux-borde);
+	--list-formats-color: #8a99a8;
+	--list-formats-hover-color: var(--ux-marino);
+
+	/* Fondos y textos */
+	--background: var(--ux-fondo);
+	--color: var(--ux-texto);
+	--frame-background: white;
+
+	/* Acciones */
+	--action-color: var(--ux-marino-claro);
+	--action-hover-color: var(--ux-marino);
+	--action-hover-background: #e6edf4;
+	--default-action-button-background: var(--ux-cesped);
+
+	/* Editores */
+	--required-editor-border: #9fb3c8;
+	--input-border: #cfd8e1;
+	--input-focus-border: var(--ux-cesped);
+
+	/* Listas */
+	--list-header-background: #eef2f6;
+	--list-even-column-background: #f8fafc;
+	--list-row-bottom-color: #edf1f5;
+
+	/* Secciones */
+	--active-section-tab-color: var(--ux-marino);
+	--active-section-tab-bottom-color: var(--ux-cesped);
+}
+
+body {
+	font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ---------- Cabecera: sin pestañas de módulos visitados ---------- */
+
+#module_header {
+	box-shadow: 0 2px 6px rgba(15, 42, 68, 0.25);
+}
+
+/* Sin pestañas de módulos: el módulo actual ya se ve marcado en el menú lateral */
+#module_header .module-header-tab {
+	display: none;
+}
+
+#module_header_left {
+	align-items: center;
+	padding-left: 6px;
+}
+
+/* "unox2ia · Quinielas :" sobra: el nombre ya está arriba del menú lateral */
+#module_extended_title {
+	display: none;
+}
+
+/* ---------- Barra de botones ---------- */
+
+.ox-button-bar {
+	border-bottom: 1px solid var(--ux-borde);
+	box-shadow: none;
+}
+
+/* ---------- Marcos (grupos y colecciones) como tarjetas ---------- */
+
+.ox-frame {
+	background: white;
+	border: 1px solid var(--ux-borde);
+	border-radius: 10px;
+	box-shadow: 0 1px 3px rgba(15, 42, 68, 0.06);
+	padding: 4px 6px 8px 6px;
+}
+
+.ox-frame-title {
+	color: var(--ux-marino);
+	font-size: 15px;
+	font-weight: 600;
+	border-bottom: 2px solid var(--ux-cesped);
+	margin-bottom: 8px;
+}
+
+/* ---------- Listas ---------- */
+
+.ox-list {
+	border-radius: 8px;
+	overflow: hidden;
+}
+
+th.ox-list-header,
+tr.ox-list-header th {
+	color: var(--ux-texto-suave);
+	font-weight: 600;
+	text-transform: uppercase;
+	font-size: 12px;
+	letter-spacing: 0.4px;
+}
+
+/* ---------- Botón de acción principal ---------- */
+
+.ox-button-bar .ox-default-action a,
+input.ox-default-action,
+.ox-bottom-buttons input[type=button]:first-child {
+	border-radius: 6px;
+}
+
+/* ---------- Inicio de sesión ---------- */
+
+#sign_in_box {
+	margin-top: 64px;
+	padding: 32px 36px 20px 36px;
+	background: white;
+	border: 1px solid var(--ux-borde);
+	border-top: 4px solid var(--ux-cesped);
+	border-radius: 12px;
+	box-shadow: 0 8px 24px rgba(15, 42, 68, 0.10);
+}
+
+#sign_in_box .ox-label,
+#sign_in_box label {
+	color: var(--ux-texto-suave);
+	font-weight: 600;
+	font-size: 13px;
+}
+
+#sign_in_box .editor,
+#sign_in_box input[type="text"],
+#sign_in_box input[type="password"] {
+	border: 1px solid var(--input-border);
+	border-radius: 6px;
+	padding: 8px 10px;
+	background: white;
+}
+
+#sign_in_box input[type="text"]:focus,
+#sign_in_box input[type="password"]:focus {
+	outline: none;
+	border-color: var(--ux-cesped);
+	box-shadow: 0 0 0 3px rgba(30, 142, 78, 0.15);
+}
+
+#sign_in_box .ox-bottom-buttons input {
+	border-radius: 6px;
+	padding: 10px;
+	font-weight: 600;
+}
