@@ -24,6 +24,15 @@ https://github.com/openxava/openxava/blob/master/openxavatest/src/main/resources
             ambito="global"/>
     -->
     
+    <!-- Análisis de jornada: el controlador con el nombre de la entidad lo usa su módulo -->
+    <controlador nombre="AnalisisJornada">
+        <hereda-de controlador="Typical"/>
+        <accion nombre="cargarDatos" modo="detail" icono="cloud-download"
+                clase="com.dutrilla.unox2ia.analisis.actions.CargarDatosAnalisisAction"/>
+        <accion nombre="argumentar" modo="detail" icono="lightbulb-on-outline"
+                clase="com.dutrilla.unox2ia.analisis.actions.ArgumentarAnalisisAction"/>
+    </controlador>
+
     <!-- Controlador:
     <controlador nombre="Profesor">
         <hereda-de controlador="Typical"/>

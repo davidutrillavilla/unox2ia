@@ -15,5 +15,17 @@ https://www.openxava.org/OpenXavaDoc/docs/customizing_en.html
 	
  	<editor nombre="TuEditor" url="tuEditor.jsp"/>
  	-->
- 	
+
+	<!-- Últimos resultados del análisis de jornada: una etiqueta de color por letra (V, E, D) -->
+	<editor url="textEditor.jsp">
+		<formateador clase="com.dutrilla.unox2ia.analisis.formatters.RachaFormatter"/>
+		<para-estereotipo estereotipo="RACHA"/>
+	</editor>
+
+	<!-- Argumentación de cada partido del análisis: plegada, con «Ver argumentación» para desplegarla -->
+	<editor url="textAreaEditor.jsp">
+		<formateador clase="com.dutrilla.unox2ia.analisis.formatters.ArgumentoFormatter"/>
+		<para-estereotipo estereotipo="ARGUMENTO"/>
+	</editor>
+
 </editores>
