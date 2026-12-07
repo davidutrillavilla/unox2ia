@@ -12,6 +12,8 @@
 
 	<properties>
 		<openxava.version>7.7.3</openxava.version>
+		<anthropic.version>3.16.0</anthropic.version>
+		<jackson.version>2.19.4</jackson.version>
 		<libreria-general.version>2.0</libreria-general.version>
 		<lombok.version>1.18.42</lombok.version>
 		<postgresql.version>42.7.7</postgresql.version>
@@ -32,6 +34,14 @@
 				<groupId>org.junit</groupId>
 				<artifactId>junit-bom</artifactId>
 				<version>${junit.version}</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+			<!-- El SDK de Claude exige Jackson 2.19 o superior; OpenXava trae la 2.17 -->
+			<dependency>
+				<groupId>com.fasterxml.jackson</groupId>
+				<artifactId>jackson-bom</artifactId>
+				<version>${jackson.version}</version>
 				<type>pom</type>
 				<scope>import</scope>
 			</dependency>
@@ -63,6 +73,13 @@
 			<groupId>org.postgresql</groupId>
 			<artifactId>postgresql</artifactId>
 			<version>${postgresql.version}</version>
+		</dependency>
+
+		<!-- SDK oficial de la API de Claude: argumentación de los partidos del análisis de jornada -->
+		<dependency>
+			<groupId>com.anthropic</groupId>
+			<artifactId>anthropic-java</artifactId>
+			<version>${anthropic.version}</version>
 		</dependency>
 
 		<!-- Logs con @Slf4j de Lombok; se envían al java.util.logging que usa OpenXava -->

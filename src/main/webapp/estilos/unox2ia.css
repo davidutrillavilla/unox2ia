@@ -132,6 +132,119 @@ input.ox-default-action,
 	border-radius: 6px;
 }
 
+/* ---------- Racha de resultados (análisis de jornada, RachaFormatter) ---------- */
+
+.ux-racha {
+	display: inline-block;
+	width: 20px;
+	height: 20px;
+	line-height: 20px;
+	margin-right: 3px;
+	border-radius: 4px;
+	text-align: center;
+	font-size: 12px;
+	font-weight: 700;
+	color: white;
+}
+
+.ux-racha-v {
+	background: #1e8e4e;
+}
+
+.ux-racha-e {
+	background: #f2c230;
+	color: var(--ux-texto);
+}
+
+.ux-racha-d {
+	background: #d64545;
+}
+
+/* ---------- Argumentación de cada partido (análisis de jornada, ArgumentoFormatter) ---------- */
+
+.ux-argumento summary {
+	cursor: pointer;
+	color: var(--ux-marino-claro);
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.ux-argumento summary:hover {
+	color: var(--ux-cesped);
+}
+
+/* Abierta: fondo oscurecido a pantalla completa. Es parte del summary, así que pulsarlo cierra la ventana */
+.ux-argumento[open] summary::before {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: 10000;
+	background: rgba(15, 42, 68, 0.45);
+	cursor: default;
+}
+
+/* Posición fija (no centrada en vertical) para poder colocar la × del summary en su esquina */
+.ux-argumento-ventana {
+	position: fixed;
+	top: 10vh;
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 10001;
+	width: min(640px, 92vw);
+	max-height: 80vh;
+	display: flex;
+	flex-direction: column;
+	background: white;
+	border-top: 4px solid var(--ux-cesped);
+	border-radius: 10px;
+	box-shadow: 0 12px 32px rgba(15, 42, 68, 0.30);
+	text-align: left;
+	white-space: normal;
+	cursor: auto;
+}
+
+.ux-argumento-cabecera {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 12px 16px;
+	border-bottom: 1px solid var(--ux-borde);
+	color: var(--ux-marino);
+	font-weight: 700;
+	font-size: 16px;
+}
+
+.ux-argumento-cerrar {
+	display: none;
+}
+
+/* Esquina superior derecha de la ventana: 4px de borde + 12px de margen de la cabecera */
+.ux-argumento[open] .ux-argumento-cerrar {
+	display: block;
+	position: fixed;
+	top: calc(10vh + 4px + 10px);
+	right: calc(50% - min(320px, 46vw) + 12px);
+	z-index: 10002;
+	color: var(--ux-texto-suave);
+	font-size: 26px;
+	font-weight: 400;
+	line-height: 1;
+	cursor: pointer;
+	padding: 0 4px;
+}
+
+.ux-argumento-cerrar:hover {
+	color: var(--ux-marino);
+}
+
+.ux-argumento-texto {
+	padding: 14px 18px 18px 18px;
+	overflow-y: auto;
+	line-height: 1.55;
+	font-size: 15px;
+	color: var(--ux-texto);
+}
+
 /* ---------- Inicio de sesión ---------- */
 
 #sign_in_box {

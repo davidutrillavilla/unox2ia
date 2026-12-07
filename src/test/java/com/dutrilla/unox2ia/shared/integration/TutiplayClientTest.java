@@ -1,4 +1,4 @@
-package com.dutrilla.unox2ia.jornada.integration;
+package com.dutrilla.unox2ia.shared.integration;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -103,6 +103,90 @@ class TutiplayClientTest {
 		NegocioException ex = assertThrows(NegocioException.class, () -> sinClave.obtenerRonda(2026, 20));
 		assertEquals("tutiplay_sin_api_key", ex.getClave());
 		verify(http, never()).send(any(), any());
+	}
+
+	// ---------- Datos de fútbol ----------
+
+	private static String fichero(String nombre) throws IOException {
+		try (InputStream json = TutiplayClientTest.class.getResourceAsStream("/tutiplay/" + nombre)) {
+			return new String(json.readAllBytes(), StandardCharsets.UTF_8);
+		}
+	}
+
+	@Test
+	void leerRonda_leeLosIdsDeEquiposYLaJornadaDeLaCompeticion() throws IOException {
+		TutiplayRonda ronda = TutiplayClient.leerRonda(rondaGuardada());
+
+		assertEquals("malaga", ronda.matches().get(0).localTeam().id());
+		assertEquals("racing", ronda.matches().get(0).visitorTeam().id());
+		assertEquals("laliga-ea-sports", ronda.matches().get(0).competition().id());
+		assertEquals(12, ronda.matches().get(0).competition().round());
+	}
+
+	@Test
+	void obtenerTemporadaLiga_leeLasJornadasYCualesTienenDatos() throws Exception {
+		responder(200, fichero("laliga-2026.json"));
+
+		TutiplayLiga.Temporada temporada = cliente.obtenerTemporadaLiga("laliga-ea-sports", 2026).orElseThrow();
+
+		ArgumentCaptor<HttpRequest> peticion = ArgumentCaptor.forClass(HttpRequest.class);
+		verify(http).send(peticion.capture(), any());
+		assertEquals("https://api.prueba/v1/football/competitions/laliga-ea-sports/seasons/2026",
+				peticion.getValue().uri().toString());
+		assertEquals(24, temporada.rounds().size());
+		TutiplayLiga.JornadaResumen ultima = temporada.rounds().get(0);
+		assertEquals(24, ultima.number());
+		assertFalse(ultima.tieneDatos());
+		assertTrue(temporada.rounds().get(1).tieneDatos());
+	}
+
+	@Test
+	void obtenerJornadaLiga_leePartidosConResultadoYClasificacion() throws Exception {
+		responder(200, fichero("laliga-2026-jornada-23.json"));
+
+		TutiplayLiga.Jornada jornada = cliente.obtenerJornadaLiga("laliga-ea-sports", 2026, 23).orElseThrow();
+
+		ArgumentCaptor<HttpRequest> peticion = ArgumentCaptor.forClass(HttpRequest.class);
+		verify(http).send(peticion.capture(), any());
+		assertEquals("https://api.prueba/v1/football/competitions/laliga-ea-sports/seasons/2026/rounds/23",
+				peticion.getValue().uri().toString());
+		assertEquals(10, jornada.matches().size());
+		TutiplayLiga.Partido primero = jornada.matches().get(0);
+		assertEquals("rsociedad", primero.localTeam().id());
+		assertEquals("madrid", primero.visitorTeam().id());
+		assertEquals(0, primero.localGoals());
+		assertEquals(4, primero.visitorGoals());
+		assertTrue(primero.isTerminado());
+		assertEquals(20, jornada.standings().size());
+		TutiplayLiga.FilaClasificacion lider = jornada.standings().get(0);
+		assertEquals(1, lider.position());
+		assertEquals("barcelona", lider.team().id());
+		assertEquals(45, lider.points());
+	}
+
+	@Test
+	void obtenerJornadaLiga_devuelveVacioSiNoHayDatos() throws Exception {
+		responder(404, "");
+
+		assertFalse(cliente.obtenerJornadaLiga("copa-del-rey", 2026, 3).isPresent());
+	}
+
+	@Test
+	void obtenerJornadaLiga_avisaSiSeSuperaElLimiteDeLlamadas() throws Exception {
+		responder(429, "{\"error\":\"TOO_FAST\"}");
+
+		NegocioException ex = assertThrows(NegocioException.class,
+				() -> cliente.obtenerJornadaLiga("laliga-ea-sports", 2026, 23));
+		assertEquals("tutiplay_limite_superado", ex.getClave());
+	}
+
+	@Test
+	void obtenerJornadaLiga_fallaSiTutiplayRespondeConError() throws Exception {
+		responder(500, "");
+
+		NegocioException ex = assertThrows(NegocioException.class,
+				() -> cliente.obtenerJornadaLiga("laliga-ea-sports", 2026, 23));
+		assertEquals("datos_futbol_no_disponibles", ex.getClave());
 	}
 
 }

@@ -1,4 +1,4 @@
-package com.dutrilla.unox2ia.jornada.integration;
+package com.dutrilla.unox2ia.shared.integration;
 
 import java.util.List;
 
@@ -20,12 +20,15 @@ public record TutiplayRonda(String seasonName, Integer number, String closesAt, 
 			String startsAt, TutiplayCompeticion competition) {
 	}
 
-	/** Equipo de un partido. */
-	public record TutiplayEquipo(String name, String shortName) {
+	/** Equipo de un partido; {@code id} es el mismo en la quiniela y en los datos de fútbol. */
+	public record TutiplayEquipo(String id, String name, String shortName) {
 	}
 
-	/** Competición de un partido; puede faltar. */
-	public record TutiplayCompeticion(String name, String shortName) {
+	/**
+	 * Competición de un partido; puede faltar. {@code round} es la jornada de esa competición en la que
+	 * se juega el partido.
+	 */
+	public record TutiplayCompeticion(String id, String name, String shortName, Integer round) {
 	}
 
 }
